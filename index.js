@@ -5,6 +5,7 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 
 const userRoutes = require("./routes/user");
+const productRoutes = require("./routes/product");
 
 require('dotenv').config();
 
@@ -28,6 +29,7 @@ mongoose.connect(process.env.MONGODB_STRING);
 mongoose.connection.once('open', () => console.log('Now connected to MongoDB Atlas'));
 
 app.use("/users", userRoutes);
+app.use("/products", productRoutes);
 
 if(require.main === module) {
 	app.listen(process.env.PORT, () => {
