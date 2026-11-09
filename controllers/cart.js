@@ -111,3 +111,72 @@ module.exports.updateCartQuantity = (req, res) => {
     })
     .catch(error => errorHandler(error, req, res));
 };
+
+//[SECTION] Remove product from cart
+module.exports.removeFromCart = (req, res) => {
+
+    return Cart.findOne({ userId: req.user.id })
+    .then(cart => {
+
+        if(!cart) {
+            return res.status(404).send({ message: 'Cart not found' });
+        }
+
+        let itemIndex = cart.cartItems.findIndex(item => item.productId.toString() === req.params.productId);
+
+        if(itemIndex === -1) {
+            return res.status(404).send({ message: 'Item not found in cart' });
+        }
+
+        // Remove the item from the cartItems array
+        cart.cartItems.splice(itemIndex, 1);
+
+        // Update the totalPrice of the cart
+        let total = 0;
+        cart.cartItems.forEach(item => {
+            total += item.subtotal;
+        });
+        cart.totalPrice = total;
+
+        return cart.save()
+        .then(updatedCart => res.status(200).send({
+            message: 'Item removed from cart successfully',
+            updatedCart: updatedCart
+        }))
+        .catch(error => errorHandler(error, req, res));
+    })
+    .catch(error => errorHandler(error, req, res));
+};
+
+//[SECTION] Clear cart
+module.exports.clearCart = (req, res) => {
+
+    return Cart.findOne({ userId: req.user.id })
+    .then(cart => {
+
+        // If no cart document with the current user's id can be found
+        if(!cart) {
+            return res.status(404).send({ message: 'Cart not found' });
+        }
+
+        // Check if the cartItems array has at least 1 item
+        if(cart.cartItems.length > 0) {
+
+            // Remove all items in the cartItems array
+            cart.cartItems = [];
+            cart.totalPrice = 0;
+
+            return cart.save()
+            .then(updatedCart => res.status(200).send({
+                message: 'Cart cleared successfully',
+                cart: updatedCart
+            }))
+            .catch(error => errorHandler(error, req, res));
+
+        } else {
+
+            return res.status(200).send({ message: 'Cart is already empty' });
+        }
+    })
+    .catch(error => errorHandler(error, req, res));
+};

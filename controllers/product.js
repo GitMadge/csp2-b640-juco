@@ -171,3 +171,19 @@ module.exports.activateProduct = (req, res) => {
     })
     .catch(error => errorHandler(error, req, res));
 };
+
+//[SECTION] Search products by name
+module.exports.searchByName = (req, res) => {
+
+    return Product.find({ name: { $regex: req.body.name, $options: 'i' } })
+    .then(products => res.status(200).send(products))
+    .catch(error => errorHandler(error, req, res));
+};
+
+//[SECTION] Seach products by price range
+module.exports.searchByPrice = (req,ress) => {
+
+    return Product.find({ price: {gte: req.body.minPrice, $lte: req.body.maxPrice}})
+    .then(products => res.status(200).send(products))
+    .catch(error => errorHandler(error, req, res));
+};
