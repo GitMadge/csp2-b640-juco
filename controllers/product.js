@@ -181,9 +181,9 @@ module.exports.searchByName = (req, res) => {
 };
 
 //[SECTION] Seach products by price range
-module.exports.searchByPrice = (req,ress) => {
+module.exports.searchByPrice = (req,res) => {
 
-    return Product.find({ price: {gte: req.body.minPrice, $lte: req.body.maxPrice}})
+    return Product.find({ price: { $gte: req.body.minPrice, $lte: req.body.maxPrice } })
     .then(products => res.status(200).send(products))
     .catch(error => errorHandler(error, req, res));
 };

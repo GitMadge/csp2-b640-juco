@@ -17,8 +17,33 @@
 - Natalie Madge Juco
 
 User Resources:
+- Set user as admin (Admin only)
 - User registration
 - User authentication
-- Set user as admin (Admin only)
 - Retrieve User Details
 - Update Password
+
+Product Resources:
+- Create Product (Admin only)
+- Retrieve all products (Admin only)
+- Update Product information (Admin only)
+- Archive Product (Admin only)
+- Activate Product (Admin only)
+- Retrieve all active products
+- Retrieve single product
+- Search for products by their names
+- Search for products by price range
+
+Cart Resources:
+- Get User's Cart
+- Add to Cart
+- Subtotal for each item
+- Total price for all items
+- Change product quantities
+- Remove products from cart
+- Clear Cart
+
+Order Resources:
+- Retrieve all orders (Admin only)
+- Retrieve authenticated user's orders
+- Non-admin User checkout 
