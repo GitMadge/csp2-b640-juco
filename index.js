@@ -33,10 +33,10 @@ app.use("/products", productRoutes);
 app.use("/cart", cartRoutes);
 app.use("/orders", orderRoutes);
 
-if(require.main === module) {
+/*if(require.main === module) {
 	app.listen(process.env.PORT, () => {
 		console.log(`API is now online on port ${ process.env.PORT || 3000 }`);
 	});
-};
+};*/
 
 module.exports = { app, mongoose };
